@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Opname ITSB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-full bg-blue-50 font-sans">
+  <div class="min-h-full flex flex-col">
+    <!-- Header -->
+    <header class="bg-blue-800 text-white shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 py-6 text-center">
+        <h1 class="text-3xl font-bold">Stock Opname Merchandise ITSB</h1>
+        <p class="text-blue-100 mt-2">Sistem Manajemen Merchandise Marketing ITSB</p>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-center space-x-8">
+          <button id="tab-masuk" class="tab-btn py-4 px-6 text-blue-600 border-b-2 border-blue-600 font-semibold">📦 Masuk</button>
+          <button id="tab-keluar" class="tab-btn py-4 px-6 text-gray-500 hover:text-blue-600 font-semibold">📤 Keluar</button>
+          <button id="tab-kembali" class="tab-btn py-4 px-6 text-gray-500 hover:text-blue-600 font-semibold">🔄 Kembali</button>
+          <button id="tab-laporan" class="tab-btn py-4 px-6 text-gray-500 hover:text-blue-600 font-semibold">📊 Laporan</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 py-8">
+      <!-- Form Input -->
+      <div id="form-section" class="bg-white rounded-lg shadow-md p-6 mb-8">
+        <h2 id="form-title" class="text-2xl font-bold text-gray-800 mb-6">📦 Input Merchandise Masuk</h2>
+        <form id="form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Barang</label>
+            <input id="nama" type="text" required class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Kategori</label>
+            <input id="kategori" type="text" required class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Jumlah</label>
+            <input id="jumlah" type="number" min="1" required class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">PIC Marketing</label>
+            <input id="pic" type="text" required class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Keterangan</label>
+            <textarea id="ket" rows="3" class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <button id="submit" type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-md hover:bg-blue-700 font-semibold transition duration-200">
+              💾 Simpan Data Masuk
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Data Table -->
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="px-6 py-4 bg-gray-50 border-b">
+          <h3 id="table-title" class="text-xl font-semibold text-gray-800">📋 Data Merchandise Masuk</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-3 text-left text-gray-500">Tanggal</th>
+                <th class="px-4 py-3 text-left text-gray-500">Nama Barang</th>
+                <th class="px-4 py-3 text-left text-gray-500">Kategori</th>
+                <th class="px-4 py-3 text-left text-gray-500">Jumlah</th>
+                <th class="px-4 py-3 text-left text-gray-500">PIC</th>
+                <th class="px-4 py-3 text-left text-gray-500">Keterangan</th>
+                <th class="px-4 py-3 text-center text-gray-500">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody" class="divide-y divide-gray-200">
+              <tr><td colspan="7" class="py-6 text-center text-gray-500">📦 Belum ada data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Laporan -->
+      <div id="laporan" class="hidden bg-white rounded-lg shadow-md p-6 mt-8">
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">📊 Ringkasan Stok</h3>
+        <p id="laporan-info" class="text-sm text-gray-500 mb-4"></p>
+        <div id="stock-list" class="space-y-4 text-sm"></div>
+        <button id="download" class="mt-4 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md">⬇️ Download Excel</button>
+      </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-4 text-center">© 2025 Marketing ITSB</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
